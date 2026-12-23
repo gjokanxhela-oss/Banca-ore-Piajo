@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Banca Ore Hotel</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & VARIABILI TEMA (Light / Dark Mode automatico + manuale)
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f8fafc;
+      --bg-input: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --border-focus: #0d9488;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --primary-soft-text: #0f766e;
+      --pos-bg: #dcfce7;
+      --pos-text: #15803d;
+      --pos-border: #86efac;
+      --neg-bg: #fee2e2;
+      --neg-text: #b91c1c;
+      --neg-border: #fca5a5;
+      --neu-bg: #f1f5f9;
+      --neu-text: #475569;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    html.dark {
+      --bg-app: #0b1120;
+      --bg-surface: #1e293b;
+      --bg-surface-alt: #0f172a;
+      --bg-input: #0f172a;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      --border-color: #334155;
+      --border-focus: #2dd4bf;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --primary-soft-text: #5eead4;
+      --pos-bg: rgba(22, 163, 74, 0.18);
+      --pos-text: #4ade80;
+      --pos-border: rgba(74, 222, 128, 0.35);
+      --neg-bg: rgba(220, 38, 38, 0.18);
+      --neg-text: #f87171;
+      --neg-border: rgba(248, 113, 113, 0.35);
+      --neu-bg: #334155;
+      --neu-text: #cbd5e1;
+      --warn-bg: rgba(217, 119, 6, 0.2);
+      --warn-text: #fbbf24;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ==========================================================================
+       RESET & LAYOUT BASE MOBILE-FIRST
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.45;
+      padding-bottom: 48px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    /* ==========================================================================
+       HEADER APP
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      padding: 16px 16px 20px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+    }
+
+    .header-top {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      opacity: 0.88;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* ==========================================================================
+       DASHBOARD RIEPILOGO (3 CARD)
+       ========================================================================== */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .month-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .month-input {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 400px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 12px 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .stat-badge {
+      display: inline-block;
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      letter-spacing: -0.01em;
+      width: fit-content;
+    }
+
+    .badge-pos {
+      background: var(--pos-bg);
+      color: var(--pos-text);
+      border: 1px solid var(--pos-border);
+    }
+
+    .badge-neg {
+      background: var(--neg-bg);
+      color: var(--neg-text);
+      border: 1px solid var(--neg-border);
+    }
+
+    .badge-neu {
+      background: var(--neu-bg);
+      color: var(--neu-text);
+      border: 1px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       CARD GENERICA & FORM INSERIMENTO
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-link {
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+      border: none;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-link:active {
+      opacity: 0.8;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    input[type="date"],
+    input[type="time"],
+    input[type="text"],
+    select {
+      width: 100%;
+      height: 46px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      font-family: inherit;
+      font-weight: 500;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--border-focus);
+    }
+
+    .custom-shift-box {
+      grid-column: 1 / -1;
+      background: var(--bg-surface-alt);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Checkbox Pausa Large Touch Area */
+    .checkbox-card {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .checkbox-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .checkbox-desc {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    /* Box Anteprima Calcolo Live */
+    .live-preview {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+    }
+
+    .live-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .live-details span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .live-details strong {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    /* Pulsanti Principali */
+    .btn-row {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      height: 50px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      height: 50px;
+      padding: 0 16px;
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       STORICO GIORNATE
+       ========================================================================== */
+    .history-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      background: var(--bg-surface-alt);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--bg-surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .entry-item {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .entry-date {
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .entry-shift-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 3px;
+    }
+
+    .badge-no-break {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-left: 4px;
+    }
+
+    .entry-times {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-surface);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-size: 0.82rem;
+    }
+
+    .entry-times div span {
+      color: var(--text-muted);
+      display: block;
+      font-size: 0.72rem;
+    }
+
+    .entry-times div strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .entry-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      background: var(--bg-surface);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .entry-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+
+    .entry-net-info {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .entry-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-sm {
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-sm.del {
+      color: var(--neg-text);
+      border-color: var(--neg-border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       SEZIONE BACKUP & EXPORT
+       ========================================================================== */
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .backup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-outline {
+      height: 44px;
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 10px;
+    }
+
+    .btn-outline:active {
+      background: var(--border-color);
+    }
+
+    /* ==========================================================================
+       MODALE GESTIONE CODICI TURNO & DIALOG CONFERMA
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 1000;
+      padding: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .close-modal {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .shift-list-manage {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .shift-manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface-alt);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .shift-manage-info strong {
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    .shift-manage-info span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-left: 8px;
+    }
+
+    .add-shift-form {
+      background: var(--bg-surface-alt);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .add-shift-form .btn-primary {
+      grid-column: 1 / -1;
+      height: 44px;
+      margin-top: 4px;
+    }
+
+    /* Toast Notifica */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 2000;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    html.dark .toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER APPLICAZIONE -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h1>Banca Ore Hotel</h1>
+          <p>Registro turni, pause e straordinari</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btnThemeToggle" title="Cambia tema Chiaro/Scuro" aria-label="Cambia tema">
+          <svg id="iconSun" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="iconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SEZIONE 1: DASHBOARD RIEPILOGATIVA -->
+    <section aria-label="Riepilogo saldi banca ore">
+      <div class="dashboard-header">
+        <span class="section-title">Riepilogo Saldi</span>
+        <div class="month-picker-wrap">
+          <label for="dashboardMonth" style="font-size:0.78rem;">Mese:</label>
+          <input type="month" id="dashboardMonth" class="month-input" />
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <!-- Card Settimanale -->
+        <div class="stat-card">
+          <span class="stat-label">Settimana Corrente</span>
+          <div id="statWeekDiff" class="stat-badge badge-neu">0h 00m</div>
+          <span id="statWeekWorked" class="stat-sub">Lavorate: 0h 00m</span>
+        </div>
+
+        <!-- Card Mensile -->
+        <div class="stat-card">
+          <span class="stat-label" id="statMonthLabel">Saldo Mese</span>
+          <div id="statMonthDiff" class="stat-badge badge-neu">0h 00m</div>
+          <span id="statMonthWorked" class="stat-sub">Lavorate: 0h 00m</span>
+        </div>
+
+        <!-- Card Totale -->
+        <div class="stat-card">
+          <span class="stat-label">Banca Ore Totale</span>
+          <div id="statTotalDiff" class="stat-badge badge-neu">0h 00m</div>
+          <span id="statTotalWorked" class="stat-sub">Lavorate: 0h 00m</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: INSERIMENTO / MODIFICA GIORNATA -->
+    <section class="card" aria-label="Inserimento giornata lavorativa">
+      <div class="card-header">
+        <h2 class="card-title" id="formCardTitle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Registra Turno
+        </h2>
+        <button type="button" class="btn-link" id="btnOpenShiftModal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Codici Turno
+        </button>
+      </div>
+
+      <form id="workLogForm" class="form-grid">
+        <input type="hidden" id="editingId" value="" />
+
+        <!-- Data -->
+        <div class="form-group">
+          <label for="entryDate">Data</label>
+          <input type="date" id="entryDate" required />
+        </div>
+
+        <!-- Codice Turno Programmato -->
+        <div class="form-group">
+          <label for="shiftSelect">Turno Programmato</label>
+          <select id="shiftSelect"></select>
+        </div>
+
+        <!-- Orario Programmato Personalizzato (visibile solo se selezionato "CUSTOM") -->
+        <div id="customShiftContainer" class="custom-shift-box hidden">
+          <div class="form-group">
+            <label for="schedStart">Inizio Programmato</label>
+            <input type="time" id="schedStart" value="08:00" />
+          </div>
+          <div class="form-group">
+            <label for="schedEnd">Fine Programmata</label>
+            <input type="time" id="schedEnd" value="16:30" />
+          </div>
+        </div>
+
+        <!-- Orario Effettivo Lavorato -->
+        <div class="form-group">
+          <label for="actualStart">Entrata Reale</label>
+          <input type="time" id="actualStart" required />
+        </div>
+
+        <div class="form-group">
+          <label for="actualEnd">Uscita Reale</label>
+          <input type="time" id="actualEnd" required />
+        </div>
+
+        <!-- Checkbox Pausa 30 min -->
+        <label class="checkbox-card" for="breakTaken">
+          <input type="checkbox" id="breakTaken" checked />
+          <div class="checkbox-info">
+            <span class="checkbox-title">Pausa 30 min non pagata effettuata</span>
+            <span class="checkbox-desc" id="breakHelperText">Sottrae 30m dalle ore effettive. Deseleziona se saltata (+30m).</span>
+          </div>
+        </label>
+
+        <!-- Note -->
+        <div class="form-group full">
+          <label for="entryNotes">Note (facoltative)</label>
+          <input type="text" id="entryNotes" placeholder="Es. Extra check-in, copertura collega, uscita anticipata..." />
+        </div>
+
+        <!-- Anteprima Calcolo Live -->
+        <div class="live-preview" aria-live="polite">
+          <div class="live-details">
+            <span id="liveScheduledText">Previste nette: 8h 00m</span>
+            <strong id="liveActualText">Effettive nette: 8h 00m</strong>
+          </div>
+          <div id="liveDiffBadge" class="stat-badge badge-neu">0h 00m</div>
+        </div>
+
+        <!-- Pulsanti Salva / Annulla Modifica -->
+        <div class="btn-row">
+          <button type="button" id="btnCancelEdit" class="btn-secondary hidden">Annulla</button>
+          <button type="submit" id="btnSubmitForm" class="btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Salva Giornata
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SEZIONE 3: STORICO GIORNATE -->
+    <section class="card" aria-label="Storico giornate lavorative">
+      <div class="history-controls">
+        <h2 class="card-title">Storico Giornate</h2>
+        <div class="filter-pills">
+          <button type="button" class="pill-btn active" data-filter="month" id="filterMonthBtn">Mese Selezionato</button>
+          <button type="button" class="pill-btn" data-filter="all" id="filterAllBtn">Tutte</button>
+        </div>
+      </div>
+
+      <div id="historyList" class="entry-list"></div>
+    </section>
+
+    <!-- SEZIONE 4: ESPORTAZIONE E BACKUP -->
+    <section class="card" aria-label="Esportazione e backup dati">
+      <div class="card-header">
+        <h2 class="card-title">Esporta &amp; Backup Dati</h2>
+      </div>
+      <div class="backup-grid">
+        <button type="button" class="btn-outline" id="btnExportCsv">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          Esporta CSV
+        </button>
+        <button type="button" class="btn-outline" id="btnExportJson">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Backup JSON
+        </button>
+        <button type="button" class="btn-outline" id="btnImportJson">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Ripristina JSON
+        </button>
+        <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALE GESTIONE CODICI TURNO -->
+  <div id="shiftModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shiftModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="shiftModalTitle">Gestisci Codici Turno</h3>
+        <button type="button" class="close-modal" id="btnCloseShiftModal" aria-label="Chiudi">&times;</button>
+      </div>
+
+      <div id="shiftManageList" class="shift-list-manage"></div>
+
+      <form id="addShiftForm" class="add-shift-form">
+        <div class="form-group">
+          <label for="newShiftCode">Codice</label>
+          <input type="text" id="newShiftCode" placeholder="Es. C2" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label for="newShiftStart">Inizio</label>
+          <input type="time" id="newShiftStart" value="14:00" required />
+        </div>
+        <div class="form-group">
+          <label for="newShiftEnd">Fine</label>
+          <input type="time" id="newShiftEnd" value="22:30" required />
+        </div>
+        <button type="submit" class="btn-primary">+ Aggiungi Codice Turno</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE CONFERMA PERSONALIZZATO (Sostituisce window.confirm) -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 380px;">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Conferma azione</h3>
+      </div>
+      <p id="confirmMessage" style="color: var(--text-secondary); margin-bottom: 18px; font-size: 0.94rem;"></p>
+      <div class="btn-row">
+        <button type="button" id="btnConfirmCancel" class="btn-secondary" style="flex:1;">Annulla</button>
+        <button type="button" id="btnConfirmOk" class="btn-primary" style="flex:1; background: #dc2626;">Conferma</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         CHIAVI STORAGE & STATO APPLICAZIONE
+         ======================================================================== */
+      const STORAGE_KEYS = {
+        ENTRIES: "hotel_banca_ore_entries_v1",
+        SHIFTS: "hotel_banca_ore_shifts_v1",
+        THEME: "hotel_banca_ore_theme_v1"
+      };
+
+      const DEFAULT_SHIFTS = [
+        { code: "A2", start: "08:00", end: "16:30" },
+        { code: "B2", start: "09:00", end: "17:30" }
+      ];
+
+      let shifts = [];
+      let entries = [];
+      let historyFilter = "month"; // "month" | "all"
+      let confirmCallback = null;
+
+      /* ========================================================================
+         RIFERIMENTI DOM
+         ======================================================================== */
+      const el = {
+        html: document.documentElement,
+        btnThemeToggle: document.getElementById("btnThemeToggle"),
+        iconSun: document.getElementById("iconSun"),
+        iconMoon: document.getElementById("iconMoon"),
+        dashboardMonth: document.getElementById("dashboardMonth"),
+        statWeekDiff: document.getElementById("statWeekDiff"),
+        statWeekWorked: document.getElementById("statWeekWorked"),
+        statMonthLabel: document.getElementById("statMonthLabel"),
+        statMonthDiff: document.getElementById("statMonthDiff"),
+        statMonthWorked: document.getElementById("statMonthWorked"),
+        statTotalDiff: document.getElementById("statTotalDiff"),
+        statTotalWorked: document.getElementById("statTotalWorked"),
+        formCardTitle: document.getElementById("formCardTitle"),
+        workLogForm: document.getElementById("workLogForm"),
+        editingId: document.getElementById("editingId"),
+        entryDate: document.getElementById("entryDate"),
+        shiftSelect: document.getElementById("shiftSelect"),
+        customShiftContainer: document.getElementById("customShiftContainer"),
+        schedStart: document.getElementById("schedStart"),
+        schedEnd: document.getElementById("schedEnd"),
+        actualStart: document.getElementById("actualStart"),
+        actualEnd: document.getElementById("actualEnd"),
+        breakTaken: document.getElementById("breakTaken"),
+        entryNotes: document.getElementById("entryNotes"),
+        liveScheduledText: document.getElementById("liveScheduledText"),
+        liveActualText: document.getElementById("liveActualText"),
+        liveDiffBadge: document.getElementById("liveDiffBadge"),
+        btnCancelEdit: document.getElementById("btnCancelEdit"),
+        btnSubmitForm: document.getElementById("btnSubmitForm"),
+        historyList: document.getElementById("historyList"),
+        filterMonthBtn: document.getElementById("filterMonthBtn"),
+        filterAllBtn: document.getElementById("filterAllBtn"),
+        btnOpenShiftModal: document.getElementById("btnOpenShiftModal"),
+        btnCloseShiftModal: document.getElementById("btnCloseShiftModal"),
+        shiftModal: document.getElementById("shiftModal"),
+        shiftManageList: document.getElementById("shiftManageList"),
+        addShiftForm: document.getElementById("addShiftForm"),
+        newShiftCode: document.getElementById("newShiftCode"),
+        newShiftStart: document.getElementById("newShiftStart"),
+        newShiftEnd: document.getElementById("newShiftEnd"),
+        btnExportCsv: document.getElementById("btnExportCsv"),
+        btnExportJson: document.getElementById("btnExportJson"),
+        btnImportJson: document.getElementById("btnImportJson"),
+        importFileInput: document.getElementById("importFileInput"),
+        confirmModal: document.getElementById("confirmModal"),
+        confirmTitle: document.getElementById("confirmTitle"),
+        confirmMessage: document.getElementById("confirmMessage"),
+        btnConfirmCancel: document.getElementById("btnConfirmCancel"),
+        btnConfirmOk: document.getElementById("btnConfirmOk"),
+        toast: document.getElementById("toast")
+      };
+
+      /* ========================================================================
+         FUNZIONI DI UTILITÀ ORARI & DATE
+         ======================================================================== */
+
+      /**
+       * Converte una stringa "HH:MM" in minuti dalla mezzanotte.
+       */
+      function timeToMinutes(timeStr) {
+        if (!timeStr || !timeStr.includes(":")) return 0;
+        const [h, m] = timeStr.split(":").map(Number);
+        return h * 60 + m;
+      }
+
+      /**
+       * Calcola la durata in minuti tra inizio e fine, gestendo anche turni
+       * a cavallo della mezzanotte (es. turno notturno 22:00 - 06:30).
+       */
+      function calcDurationMinutes(startStr, endStr) {
+        const startMin = timeToMinutes(startStr);
+        const endMin = timeToMinutes(endStr);
+        let diff = endMin - startMin;
+        if (diff < 0) {
+          diff += 24 * 60; // Turno notturno che supera le 24:00
+        }
+        return diff;
+      }
+
+      /**
+       * Formatta un valore in minuti come durata (es. "8h 30m").
+       */
+      function formatDuration(totalMinutes) {
+        const abs = Math.abs(Math.round(totalMinutes));
+        const h = Math.floor(abs / 60);
+        const m = abs % 60;
+        return `${h}h ${String(m).padStart(2, "0")}m`;
+      }
+
+      /**
+       * Formatta una differenza in minuti con segno esplicito (+1h 30m / -0h 15m / 0h 00m).
+       */
+      function formatSignedDiff(diffMinutes) {
+        const rounded = Math.round(diffMinutes);
+        if (rounded === 0) return "0h 00m";
+        const sign = rounded > 0 ? "+" : "-";
+        return `${sign}${formatDuration(rounded)}`;
+      }
+
+      /**
+       * Restituisce la classe CSS badge appropriata per il saldo.
+       */
+      function getDiffBadgeClass(diffMinutes) {
+        const rounded = Math.round(diffMinutes);
+        if (rounded > 0) return "stat-badge badge-pos";
+        if (rounded < 0) return "stat-badge badge-neg";
+        return "stat-badge badge-neu";
+      }
+
+      /**
+       * Restituisce la data odierna in formato locale YYYY-MM-DD.
+       */
+      function getTodayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      /**
+       * Restituisce inizio (Lunedì 00:00) e fine (Domenica 23:59) della settimana corrente.
+       */
+      function getCurrentWeekRange() {
+        const now = new Date();
+        const day = now.getDay(); // 0 = Dom, 1 = Lun ... 6 = Sab
+        const diffToMonday = day === 0 ? -6 : 1 - day;
+        const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+        const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+
+        const toISO = (dt) =>
+          `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+
+        return { start: toISO(monday), end: toISO(sunday) };
+      }
+
+      /**
+       * Formatta una data YYYY-MM-DD in italiano leggibile (es. "Mer 23 Dic 2026").
+       */
+      function formatItalianDate(isoDate) {
+        const [y, m, d] = isoDate.split("-").map(Number);
+        const dateObj = new Date(y, m - 1, d);
+        return dateObj.toLocaleDateString("it-IT", {
+          weekday: "short",
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      /**
+       * Calcola tutte le metriche di una giornata lavorativa secondo le regole hotel:
+       * - Il turno programmato include sempre 30m di pausa non pagata (se durata lorda >= 30m).
+       * - Se breakTaken è true, si sottraggono 30m dalle ore effettive.
+       * - Se breakTaken è false (pausa saltata), non si sottrae nulla -> +30m di saldo.
+       */
+      function calculateDayMetrics(schedStart, schedEnd, actualStart, actualEnd, breakTaken) {
+        const schedGross = calcDurationMinutes(schedStart, schedEnd);
+        const schedNet = Math.max(0, schedGross - 30);
+
+        const actualGross = calcDurationMinutes(actualStart, actualEnd);
+        const actualNet = breakTaken ? Math.max(0, actualGross - 30) : actualGross;
+
+        const diffMinutes = actualNet - schedNet;
+
+        return {
+          schedGross,
+          schedNet,
+          actualGross,
+          actualNet,
+          diffMinutes
+        };
+      }
+
+      /* ========================================================================
+         PERSISTENZA SU LOCALSTORAGE
+         ======================================================================== */
+      function loadData() {
+        try {
+          const rawShifts = localStorage.getItem(STORAGE_KEYS.SHIFTS);
+          shifts = rawShifts ? JSON.parse(rawShifts) : [...DEFAULT_SHIFTS];
+          if (!Array.isArray(shifts) || shifts.length === 0) {
+            shifts = [...DEFAULT_SHIFTS];
+          }
+        } catch (e) {
+          shifts = [...DEFAULT_SHIFTS];
+        }
+
+        try {
+          const rawEntries = localStorage.getItem(STORAGE_KEYS.ENTRIES);
+          entries = rawEntries ? JSON.parse(rawEntries) : [];
+          if (!Array.isArray(entries)) entries = [];
+        } catch (e) {
+          entries = [];
+        }
+      }
+
+      function saveShifts() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.SHIFTS, JSON.stringify(shifts));
+        } catch (e) {
+          showToast("Errore nel salvataggio dei turni.");
+        }
+      }
+
+      function saveEntries() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.ENTRIES, JSON.stringify(entries));
+        } catch (e) {
+          showToast("Errore nel salvataggio dei dati.");
+        }
+      }
+
+      /* ========================================================================
+         GESTIONE TEMA CHIARO / SCURO
+         ======================================================================== */
+      function initTheme() {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const isDark = savedTheme ? savedTheme === "dark" : prefersDark;
+        applyTheme(isDark);
+      }
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          el.html.classList.add("dark");
+          el.iconSun.classList.remove("hidden");
+          el.iconMoon.classList.add("hidden");
+        } else {
+          el.html.classList.remove("dark");
+          el.iconSun.classList.add("hidden");
+          el.iconMoon.classList.remove("hidden");
+        }
+      }
+
+      el.btnThemeToggle.addEventListener("click", () => {
+        const nextDark = !el.html.classList.contains("dark");
+        applyTheme(nextDark);
+        localStorage.setItem(STORAGE_KEYS.THEME, nextDark ? "dark" : "light");
+      });
+
+      /* ========================================================================
+         RENDERING MENU TURNI & GESTIONE MODALE TURNI
+         ======================================================================== */
+      function renderShiftSelect(selectedCode = null) {
+        const currentVal = selectedCode || el.shiftSelect.value;
+        el.shiftSelect.innerHTML = "";
+
+        shifts.forEach((s) => {
+          const opt = document.createElement("option");
+          opt.value = s.code;
+          opt.textContent = `${s.code} (${s.start} - ${s.end})`;
+          el.shiftSelect.appendChild(opt);
+        });
+
+        const customOpt = document.createElement("option");
+        customOpt.value = "CUSTOM";
+        customOpt.textContent = "Personalizzato...";
+        el.shiftSelect.appendChild(customOpt);
+
+        if (currentVal && (currentVal === "CUSTOM" || shifts.some((s) => s.code === currentVal))) {
+          el.shiftSelect.value = currentVal;
+        } else if (shifts.length > 0) {
+          el.shiftSelect.value = shifts[0].code;
+        }
+      }
+
+      function onShiftChange(prefillActual = true) {
+        const val = el.shiftSelect.value;
+        if (val === "CUSTOM") {
+          el.customShiftContainer.classList.remove("hidden");
+          if (prefillActual) {
+            el.actualStart.value = el.schedStart.value;
+            el.actualEnd.value = el.schedEnd.value;
+          }
+        } else {
+          el.customShiftContainer.classList.add("hidden");
+          const found = shifts.find((s) => s.code === val);
+          if (found) {
+            el.schedStart.value = found.start;
+            el.schedEnd.value = found.end;
+            if (prefillActual) {
+              el.actualStart.value = found.start;
+              el.actualEnd.value = found.end;
+            }
+          }
+        }
+        updateLivePreview();
+      }
+
+      function renderShiftManageModal() {
+        el.shiftManageList.innerHTML = "";
+        shifts.forEach((s) => {
+          const row = document.createElement("div");
+          row.className = "shift-manage-row";
+          row.innerHTML = `
+            <div class="shift-manage-info">
+              <strong>${escapeHtml(s.code)}</strong>
+              <span>${s.start} - ${s.end}</span>
+            </div>
+            <button type="button" class="action-sm del" data-del-shift="${escapeHtml(s.code)}">Elimina</button>
+          `;
+          el.shiftManageList.appendChild(row);
+        });
+      }
+
+      el.btnOpenShiftModal.addEventListener("click", () => {
+        renderShiftManageModal();
+        el.shiftModal.classList.remove("hidden");
+      });
+
+      el.btnCloseShiftModal.addEventListener("click", () => {
+        el.shiftModal.classList.add("hidden");
+      });
+
+      el.shiftManageList.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-shift]");
+        if (!btn) return;
+        const code = btn.getAttribute("data-del-shift");
+        if (shifts.length <= 1) {
+          showToast("Deve rimanere almeno un codice turno.");
+          return;
+        }
+        shifts = shifts.filter((s) => s.code !== code);
+        saveShifts();
+        renderShiftManageModal();
+        renderShiftSelect();
+        onShiftChange(false);
+        showToast(`Turno ${code} eliminato.`);
+      });
+
+      el.addShiftForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = el.newShiftCode.value.trim().toUpperCase();
+        const start = el.newShiftStart.value;
+        const end = el.newShiftEnd.value;
+
+        if (!code || !start || !end) return;
+
+        const existingIndex = shifts.findIndex((s) => s.code === code);
+        if (existingIndex >= 0) {
+          shifts[existingIndex] = { code, start, end };
+          showToast(`Turno ${code} aggiornato.`);
+        } else {
+          shifts.push({ code, start, end });
+          showToast(`Turno ${code} aggiunto.`);
+        }
+
+        saveShifts();
+        el.newShiftCode.value = "";
+        renderShiftManageModal();
+        renderShiftSelect(code);
+        onShiftChange(true);
+      });
+
+      /* ========================================================================
+         ANTEPRIMA LIVE & GESTIONE FORM GIORNATA
+         ======================================================================== */
+      function updateLivePreview() {
+        const sStart = el.schedStart.value || "08:00";
+        const sEnd = el.schedEnd.value || "16:30";
+        const aStart = el.actualStart.value || sStart;
+        const aEnd = el.actualEnd.value || sEnd;
+        const breakTaken = el.breakTaken.checked;
+
+        const metrics = calculateDayMetrics(sStart, sEnd, aStart, aEnd, breakTaken);
+
+        el.liveScheduledText.textContent = `Previste nette: ${formatDuration(metrics.schedNet)}`;
+        el.liveActualText.textContent = `Effettive nette: ${formatDuration(metrics.actualNet)}`;
+        el.liveDiffBadge.textContent = formatSignedDiff(metrics.diffMinutes);
+        el.liveDiffBadge.className = getDiffBadgeClass(metrics.diffMinutes);
+      }
+
+      function resetFormToDefault() {
+        el.editingId.value = "";
+        el.entryDate.value = getTodayISO();
+        if (shifts.length > 0) {
+          el.shiftSelect.value = shifts[0].code;
+        }
+        el.breakTaken.checked = true;
+        el.entryNotes.value = "";
+        el.formCardTitle.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Registra Turno
+        `;
+        el.btnSubmitForm.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Salva Giornata
+        `;
+        el.btnCancelEdit.classList.add("hidden");
+        onShiftChange(true);
+      }
+
+      el.shiftSelect.addEventListener("change", () => onShiftChange(true));
+      el.schedStart.addEventListener("input", () => {
+        el.actualStart.value = el.schedStart.value;
+        updateLivePreview();
+      });
+      el.schedEnd.addEventListener("input", () => {
+        el.actualEnd.value = el.schedEnd.value;
+        updateLivePreview();
+      });
+      el.actualStart.addEventListener("input", updateLivePreview);
+      el.actualEnd.addEventListener("input", updateLivePreview);
+      el.breakTaken.addEventListener("change", updateLivePreview);
+
+      el.btnCancelEdit.addEventListener("click", () => {
+        resetFormToDefault();
+        showToast("Modifica annullata.");
+      });
+
+      el.workLogForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const id = el.editingId.value || `entry_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        const date = el.entryDate.value;
+        const shiftCode = el.shiftSelect.value;
+        const schedStart = el.schedStart.value;
+        const schedEnd = el.schedEnd.value;
+        const actualStart = el.actualStart.value;
+        const actualEnd = el.actualEnd.value;
+        const breakTaken = el.breakTaken.checked;
+        const notes = el.entryNotes.value.trim();
+
+        if (!date || !schedStart || !schedEnd || !actualStart || !actualEnd) {
+          showToast("Compila tutti gli orari richiesti.");
+          return;
+        }
+
+        const metrics = calculateDayMetrics(schedStart, schedEnd, actualStart, actualEnd, breakTaken);
+
+        const record = {
+          id,
+          date,
+          shiftCode,
+          schedStart,
+          schedEnd,
+          actualStart,
+          actualEnd,
+          breakTaken,
+          notes,
+          schedNet: metrics.schedNet,
+          actualNet: metrics.actualNet,
+          diffMinutes: metrics.diffMinutes
+        };
+
+        const idx = entries.findIndex((item) => item.id === id);
+        if (idx >= 0) {
+          entries[idx] = record;
+          showToast("Giornata aggiornata!");
+        } else {
+          entries.push(record);
+          showToast("Giornata salvata in banca ore!");
+        }
+
+        // Allinea il filtro mese della dashboard alla data appena inserita
+        el.dashboardMonth.value = date.slice(0, 7);
+
+        saveEntries();
+        resetFormToDefault();
+        refreshAllViews();
+      });
+
+      /* ========================================================================
+         CALCOLO DASHBOARD & RENDERING STORICO
+         ======================================================================== */
+      function updateDashboard() {
+        const selectedMonth = el.dashboardMonth.value || getTodayISO().slice(0, 7);
+        const weekRange = getCurrentWeekRange();
+
+        let weekDiff = 0;
+        let weekWorked = 0;
+
+        let monthDiff = 0;
+        let monthWorked = 0;
+
+        let totalDiff = 0;
+        let totalWorked = 0;
+
+        entries.forEach((item) => {
+          totalDiff += item.diffMinutes;
+          totalWorked += item.actualNet;
+
+          if (item.date >= weekRange.start && item.date <= weekRange.end) {
+            weekDiff += item.diffMinutes;
+            weekWorked += item.actualNet;
+          }
+
+          if (item.date.startsWith(selectedMonth)) {
+            monthDiff += item.diffMinutes;
+            monthWorked += item.actualNet;
+          }
+        });
+
+        // Aggiorna UI Settimana
+        el.statWeekDiff.textContent = formatSignedDiff(weekDiff);
+        el.statWeekDiff.className = getDiffBadgeClass(weekDiff);
+        el.statWeekWorked.textContent = `Lavorate: ${formatDuration(weekWorked)}`;
+
+        // Aggiorna UI Mese
+        const [y, m] = selectedMonth.split("-").map(Number);
+        const monthName = new Date(y, m - 1, 1).toLocaleDateString("it-IT", { month: "short", year: "2-digit" });
+        el.statMonthLabel.textContent = `Mese (${monthName})`;
+        el.statMonthDiff.textContent = formatSignedDiff(monthDiff);
+        el.statMonthDiff.className = getDiffBadgeClass(monthDiff);
+        el.statMonthWorked.textContent = `Lavorate: ${formatDuration(monthWorked)}`;
+
+        // Aggiorna UI Totale
+        el.statTotalDiff.textContent = formatSignedDiff(totalDiff);
+        el.statTotalDiff.className = getDiffBadgeClass(totalDiff);
+        el.statTotalWorked.textContent = `Lavorate: ${formatDuration(totalWorked)}`;
+      }
+
+      function renderHistory() {
+        const selectedMonth = el.dashboardMonth.value || getTodayISO().slice(0, 7);
+
+        let filtered = [...entries];
+        if (historyFilter === "month") {
+          filtered = filtered.filter((item) => item.date.startsWith(selectedMonth));
+        }
+
+        // Ordina dalla data più recente alla meno recente
+        filtered.sort((a, b) => {
+          if (a.date !== b.date) return b.date.localeCompare(a.date);
+          return b.id.localeCompare(a.id);
+        });
+
+        el.historyList.innerHTML = "";
+
+        if (filtered.length === 0) {
+          el.historyList.innerHTML = `
+            <div class="empty-state">
+              Nessuna giornata registrata per questo periodo.<br/>
+              Usa il modulo sopra per inserire il tuo turno.
+            </div>
+          `;
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "entry-item";
+
+          const shiftLabel =
+            item.shiftCode === "CUSTOM"
+              ? `Pers. (${item.schedStart}-${item.schedEnd})`
+              : `${escapeHtml(item.shiftCode)} (${item.schedStart}-${item.schedEnd})`;
+
+          const noBreakBadge = item.breakTaken
+            ? ""
+            : `<span class="badge-no-break">Pausa saltata (+30m)</span>`;
+
+          const noteHtml = item.notes
+            ? `<div class="entry-note">${escapeHtml(item.notes)}</div>`
+            : "";
+
+          card.innerHTML = `
+            <div class="entry-top">
+              <div>
+                <div class="entry-date">${formatItalianDate(item.date)}</div>
+                <div>
+                  <span class="entry-shift-tag">Turno ${shiftLabel}</span>
+                  ${noBreakBadge}
+                </div>
+              </div>
+              <div class="${getDiffBadgeClass(item.diffMinutes)}">${formatSignedDiff(item.diffMinutes)}</div>
+            </div>
+
+            <div class="entry-times">
+              <div>
+                <span>Programmato</span>
+                <strong>${item.schedStart} &rarr; ${item.schedEnd} (${formatDuration(item.schedNet)} netti)</strong>
+              </div>
+              <div>
+                <span>Effettivo lavorato</span>
+                <strong>${item.actualStart} &rarr; ${item.actualEnd} (${formatDuration(item.actualNet)} netti)</strong>
+              </div>
+            </div>
+
+            ${noteHtml}
+
+            <div class="entry-footer">
+              <span class="entry-net-info">Pausa 30m: ${item.breakTaken ? "Effettuata" : "Non effettuata"}</span>
+              <div class="entry-actions">
+                <button type="button" class="action-sm" data-edit-id="${item.id}">Modifica</button>
+                <button type="button" class="action-sm del" data-delete-id="${item.id}">Elimina</button>
+              </div>
+            </div>
+          `;
+
+          el.historyList.appendChild(card);
+        });
+      }
+
+      function refreshAllViews() {
+        updateDashboard();
+        renderHistory();
+      }
+
+      el.dashboardMonth.addEventListener("change", refreshAllViews);
+
+      el.filterMonthBtn.addEventListener("click", () => {
+        historyFilter = "month";
+        el.filterMonthBtn.classList.add("active");
+        el.filterAllBtn.classList.remove("active");
+        renderHistory();
+      });
+
+      el.filterAllBtn.addEventListener("click", () => {
+        historyFilter = "all";
+        el.filterAllBtn.classList.add("active");
+        el.filterMonthBtn.classList.remove("active");
+        renderHistory();
+      });
+
+      /* ========================================================================
+         AZIONI MODIFICA ED ELIMINA NELLO STORICO
+         ======================================================================== */
+      el.historyList.addEventListener("click", (e) => {
+        const editBtn = e.target.closest("[data-edit-id]");
+        if (editBtn) {
+          const id = editBtn.getAttribute("data-edit-id");
+          startEditEntry(id);
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-delete-id]");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-delete-id");
+          const target = entries.find((item) => item.id === id);
+          if (!target) return;
+
+          openConfirmDialog(
+            "Elimina giornata",
+            `Vuoi eliminare definitivamente il turno del ${formatItalianDate(target.date)}?`,
+            () => {
+              entries = entries.filter((item) => item.id !== id);
+              saveEntries();
+              if (el.editingId.value === id) {
+                resetFormToDefault();
+              }
+              refreshAllViews();
+              showToast("Giornata eliminata.");
+            }
+          );
+        }
+      });
+
+      function startEditEntry(id) {
+        const item = entries.find((entry) => entry.id === id);
+        if (!item) return;
+
+        el.editingId.value = item.id;
+        el.entryDate.value = item.date;
+
+        const shiftExists = shifts.some((s) => s.code === item.shiftCode);
+        if (item.shiftCode === "CUSTOM" || !shiftExists) {
+          el.shiftSelect.value = "CUSTOM";
+          el.customShiftContainer.classList.remove("hidden");
+        } else {
+          el.shiftSelect.value = item.shiftCode;
+          el.customShiftContainer.classList.add("hidden");
+        }
+
+        el.schedStart.value = item.schedStart;
+        el.schedEnd.value = item.schedEnd;
+        el.actualStart.value = item.actualStart;
+        el.actualEnd.value = item.actualEnd;
+        el.breakTaken.checked = Boolean(item.breakTaken);
+        el.entryNotes.value = item.notes || "";
+
+        el.formCardTitle.textContent = "Modifica Turno Registrato";
+        el.btnSubmitForm.textContent = "Aggiorna Giornata";
+        el.btnCancelEdit.classList.remove("hidden");
+
+        updateLivePreview();
+        el.workLogForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ========================================================================
+         ESPORTAZIONE CSV & BACKUP/RIPRISTINO JSON
+         ======================================================================== */
+      function downloadFile(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      el.btnExportCsv.addEventListener("click", () => {
+        if (entries.length === 0) {
+          showToast("Nessun dato da esportare.");
+          return;
+        }
+
+        const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
+        const headers = [
+          "Data",
+          "Codice Turno",
+          "Inizio Programmato",
+          "Fine Programmata",
+          "Entrata Reale",
+          "Uscita Reale",
+          "Pausa 30m Effettuata",
+          "Ore Previste Nette",
+          "Ore Effettive Nette",
+          "Saldo (Minuti)",
+          "Saldo (Ore)",
+          "Note"
+        ];
+
+        const rows = sorted.map((item) => {
+          const safeNote = `"${(item.notes || "").replace(/"/g, '""')}"`;
+          return [
+            item.date,
+            item.shiftCode,
+            item.schedStart,
+            item.schedEnd,
+            item.actualStart,
+            item.actualEnd,
+            item.breakTaken ? "SI" : "NO",
+            formatDuration(item.schedNet),
+            formatDuration(item.actualNet),
+            item.diffMinutes,
+            formatSignedDiff(item.diffMinutes),
+            safeNote
+          ].join(";");
+        });
+
+        // BOM UTF-8 (\uFEFF) per apertura perfetta su Excel / LibreOffice italiano
+        const csvContent = "\uFEFF" + [headers.join(";"), ...rows].join("\n");
+        downloadFile(csvContent, `banca-ore-hotel_${getTodayISO()}.csv`, "text/csv;charset=utf-8;");
+        showToast("File CSV esportato!");
+      });
+
+      el.btnExportJson.addEventListener("click", () => {
+        const backupPayload = {
+          app: "Banca Ore Hotel",
+          exportedAt: new Date().toISOString(),
+          shifts,
+          entries
+        };
+        downloadFile(
+          JSON.stringify(backupPayload, null, 2),
+          `backup-banca-ore_${getTodayISO()}.json`,
+          "application/json"
+        );
+        showToast("Backup JSON scaricato!");
+      });
+
+      el.btnImportJson.addEventListener("click", () => {
+        el.importFileInput.value = "";
+        el.importFileInput.click();
+      });
+
+      el.importFileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            const parsed = JSON.parse(evt.target.result);
+            if (!parsed || !Array.isArray(parsed.entries)) {
+              throw new Error("Formato file non valido");
+            }
+
+            openConfirmDialog(
+              "Ripristina Backup",
+              `Trovate ${parsed.entries.length} giornate nel backup. Vuoi sostituire i dati attuali?`,
+              () => {
+                entries = parsed.entries;
+                if (Array.isArray(parsed.shifts) && parsed.shifts.length > 0) {
+                  shifts = parsed.shifts;
+                  saveShifts();
+                  renderShiftSelect();
+                }
+                saveEntries();
+                resetFormToDefault();
+                refreshAllViews();
+                showToast("Backup ripristinato con successo!");
+              }
+            );
+          } catch (err) {
+            showToast("File JSON non valido o danneggiato.");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      /* ========================================================================
+         DIALOG CONFERMA PERSONALIZZATO & TOAST
+         ======================================================================== */
+      function openConfirmDialog(title, message, onConfirm) {
+        el.confirmTitle.textContent = title;
+        el.confirmMessage.textContent = message;
+        confirmCallback = onConfirm;
+        el.confirmModal.classList.remove("hidden");
+      }
+
+      el.btnConfirmCancel.addEventListener("click", () => {
+        el.confirmModal.classList.add("hidden");
+        confirmCallback = null;
+      });
+
+      el.btnConfirmOk.addEventListener("click", () => {
+        el.confirmModal.classList.add("hidden");
+        if (typeof confirmCallback === "function") {
+          confirmCallback();
+        }
+        confirmCallback = null;
+      });
+
+      let toastTimer = null;
+      function showToast(message) {
+        el.toast.textContent = message;
+        el.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove("show");
+        }, 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* ========================================================================
+         INIZIALIZZAZIONE APPLICAZIONE
+         ======================================================================== */
+      function init() {
+        initTheme();
+        loadData();
+        el.dashboardMonth.value = getTodayISO().slice(0, 7);
+        renderShiftSelect();
+        resetFormToDefault();
+        refreshAllViews();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
